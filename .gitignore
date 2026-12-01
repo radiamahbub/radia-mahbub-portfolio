@@ -1,0 +1,26 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Django
+*.sqlite3
+staticfiles/
+media/
+
+# Frontend
+node_modules/
+dist/
+
+# IDE
+.vscode/
+
+# Personal media files
+backend/profile/
+backend/resume/
