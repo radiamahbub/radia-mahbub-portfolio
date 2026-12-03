@@ -31,3 +31,6 @@ backend/resume/
 
 # Logs
 *.log
+
+# Local database export
+backend/portfolio_data.json
