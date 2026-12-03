@@ -63,4 +63,5 @@ class CollectionViewSet(viewsets.ReadOnlyModelViewSet):
                 )
             )
             .distinct()
+            .order_by("sort_order", "name")
         )

@@ -1,3 +1,4 @@
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
@@ -7,7 +8,14 @@ from portfolio.utils import generate_unique_slug
 
 class BlogCategory(models.Model):
     name = models.CharField(max_length=100, unique=True)
-    slug = models.SlugField(max_length=120, unique=True, blank=True, allow_unicode=True)
+
+    slug = models.SlugField(
+        max_length=120,
+        unique=True,
+        blank=True,
+        allow_unicode=True,
+    )
+
     description = models.CharField(max_length=255, blank=True)
     sort_order = models.PositiveIntegerField(default=0)
 
@@ -20,13 +28,29 @@ class BlogCategory(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = generate_unique_slug(self, self.name, BlogCategory)
+            self.slug = generate_unique_slug(
+                self,
+                self.name,
+                BlogCategory,
+            )
+
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = (
+                    set(kwargs["update_fields"]) | {"slug"}
+                )
+
         super().save(*args, **kwargs)
 
 
 class BlogTag(models.Model):
     name = models.CharField(max_length=50, unique=True)
-    slug = models.SlugField(max_length=60, unique=True, blank=True, allow_unicode=True)
+
+    slug = models.SlugField(
+        max_length=60,
+        unique=True,
+        blank=True,
+        allow_unicode=True,
+    )
 
     class Meta:
         ordering = ["name"]
@@ -36,7 +60,17 @@ class BlogTag(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = generate_unique_slug(self, self.name, BlogTag)
+            self.slug = generate_unique_slug(
+                self,
+                self.name,
+                BlogTag,
+            )
+
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = (
+                    set(kwargs["update_fields"]) | {"slug"}
+                )
+
         super().save(*args, **kwargs)
 
 
@@ -48,14 +82,22 @@ class BlogPost(models.Model):
         PUBLISHED = "published", "Published"
 
     title = models.CharField(max_length=250)
-    slug = models.SlugField(max_length=270, unique=True, blank=True, allow_unicode=True)
+
+    slug = models.SlugField(
+        max_length=270,
+        unique=True,
+        blank=True,
+        allow_unicode=True,
+    )
 
     excerpt = models.CharField(
         max_length=350,
         help_text="A short introduction shown in blog previews",
     )
 
-    content = models.TextField(help_text="Write your article in Markdown")
+    content = models.TextField(
+        help_text="Write your article in Markdown",
+    )
 
     category = models.ForeignKey(
         BlogCategory,
@@ -65,9 +107,18 @@ class BlogPost(models.Model):
         null=True,
     )
 
-    tags = models.ManyToManyField(BlogTag, related_name="posts", blank=True)
+    tags = models.ManyToManyField(
+        BlogTag,
+        related_name="posts",
+        blank=True,
+    )
 
-    cover_image = models.ImageField(upload_to="blog/covers/", blank=True, null=True)
+    cover_image = models.ImageField(
+        upload_to="blog/covers/",
+        blank=True,
+        null=True,
+    )
+
     cover_alt_text = models.CharField(max_length=200, blank=True)
 
     status = models.CharField(
@@ -99,33 +150,64 @@ class BlogPost(models.Model):
     def __str__(self):
         return self.title
 
-    
-
     def clean(self):
-        if self.status == self.Status.SCHEDULED:
-            if not self.published_at:
-                raise ValidationError(
-                    "Scheduled posts need a publish date."
-                )
+        super().clean()
 
-            if self.published_at <= timezone.now():
-                raise ValidationError(
-                    "Scheduled posts need a future publish date."
+        if (
+            self.status == self.Status.SCHEDULED
+            and not self.published_at
+        ):
+            raise ValidationError({
+                "published_at": "Scheduled posts need a publish date."
+            })
+
+        if (
+            self.status == self.Status.PUBLISHED
+            and not self.published_at
+        ):
+            raise ValidationError({
+                "published_at": (
+                    "Published posts need a publication date."
                 )
+            })
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = generate_unique_slug(self, self.title, BlogPost)
+        self.full_clean()
 
-        if self.status == self.Status.PUBLISHED and self.published_at is None:
+        update_fields = kwargs.get("update_fields")
+        fields_to_update = set(update_fields) if update_fields is not None else None
+
+        if not self.slug:
+            self.slug = generate_unique_slug(
+                self,
+                self.title,
+                BlogPost,
+            )
+
+            if fields_to_update is not None:
+                fields_to_update.add("slug")
+
+        if (
+            self.status == self.Status.PUBLISHED
+            and self.published_at is None
+        ):
             self.published_at = timezone.now()
+
+            if fields_to_update is not None:
+                fields_to_update.add("published_at")
+
+        if fields_to_update is not None:
+            kwargs["update_fields"] = fields_to_update
 
         super().save(*args, **kwargs)
 
     @property
     def is_public(self):
         return (
-            self.status in [self.Status.PUBLISHED, self.Status.SCHEDULED]
+            self.status in [
+                self.Status.PUBLISHED,
+                self.Status.SCHEDULED,
+            ]
             and self.published_at is not None
             and self.published_at <= timezone.now()
         )
@@ -134,13 +216,3 @@ class BlogPost(models.Model):
     def reading_time(self):
         word_count = len(self.content.split())
         return max(1, (word_count + 199) // 200)
-
-
-
-
-    
-    # def clean(self):
-        #     # A plain (non-field) error is shown safely on both the admin form
-        #     # and the editable list page.
-        #     if self.status == self.Status.SCHEDULED and not self.published_at:
-        #         raise ValidationError("Scheduled posts need a publish date.")

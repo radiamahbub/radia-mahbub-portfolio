@@ -5,12 +5,17 @@ from .models import ContactMessage
 
 
 class ContactMessageSerializer(serializers.ModelSerializer):
-    # Honeypot field: genuine visitors leave this empty.
+    # Honeypot field: genuine visitors should leave this empty.
     website = serializers.CharField(
         write_only=True,
         required=False,
         allow_blank=True,
         max_length=200,
+    )
+
+    message = serializers.CharField(
+        max_length=4000,
+        trim_whitespace=True,
     )
 
     class Meta:
@@ -36,20 +41,6 @@ class ContactMessageSerializer(serializers.ModelSerializer):
     def validate_subject(self, value):
         return value.strip()
 
-    # def validate_message(self, value):
-    #     value = value.strip()
-
-    #     if len(value) < 10:
-    #         raise serializers.ValidationError(
-    #             "Your message must contain at least 10 characters."
-    #         )
-
-    #     if not value:
-    #         raise serializers.ValidationError(
-    #             "Please enter a message."
-    #         )
-
-    #     return value
     def validate_message(self, value):
         value = value.strip()
 
@@ -65,17 +56,13 @@ class ContactMessageSerializer(serializers.ModelSerializer):
 
         return value
 
-    def validate(self, attrs):
-        if attrs.get("website"):
-            raise serializers.ValidationError(
-                "Unable to process this submission."
-            )
-
-        return attrs
-
     def create(self, validated_data):
         validated_data.pop("website", None)
 
         return ContactMessage.objects.create(
             **validated_data
         )
+
+    @property
+    def is_spam(self):
+        return bool(self.validated_data.get("website"))

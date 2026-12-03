@@ -1,111 +1,779 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@import "tailwindcss";
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ========================================
+   RADIA MAHBUB — ATELIER NOIR DESIGN SYSTEM
+   Warm Charcoal / Limestone / Brass / Ember
+======================================== */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brass: var(--brass);
+  --color-ember: var(--ember);
+  --color-border: var(--border);
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* ========================================
+   THEME VARIABLES
+======================================== */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #151311;
+  --surface: #262220;
+  --foreground: #F5F0E8;
+  --muted: #A89F92;
+  --brass: #E2C277;
+  --ember: #E0795A;
+  --border: rgba(245, 240, 232, 0.12);
+
+  --glow: rgba(75, 112, 70, 0.20);
+  --burnt-orange-glow: rgba(174, 76, 42, 0.13);
+
+  --navbar-glass: rgba(21, 19, 17, 0.38);
+  --navbar-glass-scrolled: rgba(21, 19, 17, 0.78);
+  --navbar-border: rgba(226, 194, 119, 0.10);
+  --navbar-shadow: rgba(0, 0, 0, 0.08);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #F1ECE2;
+  --surface: #E0D7C6;
+  --foreground: #1C1A17;
+  --muted: #6B6358;
+  --brass: #BE9444;
+  --ember: #C2512F;
+  --border: rgba(28, 26, 23, 0.12);
+
+  --glow: rgba(139, 153, 115, 0.22);
+  --burnt-orange-glow: rgba(194, 91, 48, 0.11);
+
+  --navbar-glass: rgba(241, 236, 226, 0.42);
+  --navbar-glass-scrolled: rgba(241, 236, 226, 0.82);
+  --navbar-border: rgba(190, 148, 68, 0.14);
+  --navbar-shadow: rgba(28, 26, 23, 0.04);
+}
+
+/* ========================================
+   BRAND LOGO — THEME VARIANTS
+======================================== */
+
+.brand-mark-light {
+  display: none;
+}
+
+html[data-theme="light"] .brand-mark-dark {
+  display: none;
+}
+
+html[data-theme="light"] .brand-mark-light {
+  display: block;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
+html {
+  min-width: 320px;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+
+  background-color: var(--background);
+  color: var(--foreground);
+
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+/* ========================================
+   GLOBAL ELEMENTS
+======================================== */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+::selection {
+  background: var(--brass);
+  color: #151311;
+}
+
+/* ========================================
+   ACCESSIBILITY — FOCUS STATES
+======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border: 2px solid var(--background);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--background);
+}
+
+/* ========================================
+   BACKGROUND ATMOSPHERE
+======================================== */
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+
+  pointer-events: none;
+  content: "";
+
+  opacity: 0.025;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   RESPONSIVE TYPOGRAPHY
+======================================== */
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
-  margin: 0;
+  text-wrap: pretty;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* ========================================
+   HERO ATMOSPHERE
+======================================== */
+
+.hero-section {
+  position: relative;
+
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+
+  background:
+    radial-gradient(
+      ellipse 65% 75% at 5% 15%,
+      var(--glow) 0%,
+      transparent 75%
+    ),
+    var(--background);
+}
+
+.hero-section::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+  content: "";
+
+  background:
+    radial-gradient(
+      ellipse 55% 65% at 90% 85%,
+      var(--glow) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 75% 12%,
+      var(--burnt-orange-glow) 0%,
+      transparent 75%
+    );
+}
+
+.hero-orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(100px);
+  opacity: 0.8;
+  will-change: transform;
+}
+
+.hero-orb--one {
+  top: -12rem;
+  right: -10rem;
+
+  width: 34rem;
+  height: 34rem;
+
+  background: radial-gradient(
+    circle,
+    var(--glow) 0%,
+    transparent 70%
+  );
+
+  animation: hero-drift-one 18s ease-in-out infinite alternate;
+}
+
+.hero-orb--two {
+  bottom: -12rem;
+  left: -10rem;
+
+  width: 28rem;
+  height: 28rem;
+
+  background: radial-gradient(
+    circle,
+    var(--glow) 0%,
+    transparent 70%
+  );
+
+  animation: hero-drift-two 22s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-35px, 45px, 0) scale(1.12);
+  }
+}
+
+@keyframes hero-drift-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(40px, -35px, 0) scale(1.1);
+  }
+}
+
+/* ========================================
+   HERO CURSOR SPOTLIGHT
+======================================== */
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    420px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(226, 194, 119, 0.075),
+    transparent 72%
+  );
+
+  transition: opacity 350ms ease;
+}
+
+[data-theme="light"] .hero-spotlight {
+  background: radial-gradient(
+    420px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(190, 148, 68, 0.09),
+    transparent 72%
+  );
+}
+
+/* ========================================
+   BRASS TO EMBER TEXT SHIMMER
+======================================== */
+
+.brass-gradient {
+  background: linear-gradient(
+    110deg,
+    var(--brass) 0%,
+    var(--brass) 35%,
+    var(--ember) 50%,
+    var(--brass) 65%,
+    var(--brass) 100%
+  );
+
+  background-size: 220% 100%;
+  background-position: 100% 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: brass-ember-shimmer 8s ease-in-out infinite;
+}
+
+.brass-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--brass) 0%,
+    #F1D99C 28%,
+    var(--ember) 50%,
+    #E8BD75 72%,
+    var(--brass) 100%
+  );
+
+  background-size: 250% 100%;
+  animation: brass-ember-shimmer 9s ease-in-out infinite;
+}
+
+.brass-shimmer-text {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes brass-ember-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ========================================
+   FLOATING PROFILE PANEL
+======================================== */
+
+.hero-profile-float {
+  animation: profile-gentle-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes profile-gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ========================================
+   TECHNOLOGY MARQUEE
+======================================== */
+
+.technology-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 1.5rem 0;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  background: var(--background);
+}
+
+.technology-marquee::before,
+.technology-marquee::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+
+  width: clamp(48px, 10vw, 160px);
+
+  pointer-events: none;
+  content: "";
+}
+
+.technology-marquee::before {
+  left: 0;
+
+  background: linear-gradient(
+    to right,
+    var(--background) 0%,
+    color-mix(in srgb, var(--background) 35%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.technology-marquee::after {
+  right: 0;
+
+  background: linear-gradient(
+    to left,
+    var(--background) 0%,
+    color-mix(in srgb, var(--background) 35%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+
+  animation: marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-right: clamp(2rem, 5vw, 5rem);
+}
+
+.technology-marquee-item {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+
+  gap: clamp(2rem, 5vw, 5rem);
+
+  white-space: nowrap;
+  color: var(--muted);
+
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.technology-marquee-divider {
+  color: var(--ember);
+  font-size: 0.55rem;
+  line-height: 1;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ========================================
+   SECTION REVEAL
+======================================== */
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+
+  transition:
+    opacity 800ms ease,
+    transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   CARD HOVER ACCENT
+======================================== */
+
+.card-accent-line {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-accent-line::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+
+  width: 100%;
+  height: 2px;
+
+  content: "";
+
+  background: linear-gradient(
+    90deg,
+    var(--brass),
+    var(--ember)
+  );
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.65, 0.3, 1);
+
+  pointer-events: none;
+}
+
+.card-accent-line:hover::after,
+.card-accent-line:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* ========================================
+   METALLIC BRASS CTA BUTTON
+======================================== */
+
+.brass-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: linear-gradient(
+    110deg,
+    #A87925 0%,
+    #D6AE58 20%,
+    #F5D994 40%,
+    #E0795A 50%,
+    #F5D994 60%,
+    #D6AE58 80%,
+    #A87925 100%
+  ) !important;
+
+  background-size: 250% 100% !important;
+  background-position: 0% 50%;
+
+  color: #151311 !important;
+
+  border: 1px solid var(--brass);
+  border-radius: 0;
+
+  animation: brass-button-flow 10s ease-in-out infinite;
+
+  transition:
+    box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+
+.brass-button::after {
+  position: absolute;
+  inset: -100% auto -100% -45%;
+
+  width: 35%;
+
+  content: "";
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.04) 80%,
+    transparent 100%
+  );
+
+  filter: blur(14px);
+
+  transform: rotate(25deg) translateX(-250%);
+  animation: button-light-sweep 8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes brass-button-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes button-light-sweep {
+  0%,
+  20% {
+    transform: rotate(25deg) translateX(-250%);
+  }
+
+  65%,
+  100% {
+    transform: rotate(25deg) translateX(650%);
+  }
+}
+
+.brass-button:hover {
+  box-shadow:
+    0 4px 20px rgba(226, 194, 119, 0.18),
+    0 0 12px rgba(224, 121, 90, 0.08);
+}
+
+.hero-section .brass-button,
+.contact-section .brass-button {
+  border-radius: 0;
+}
+
+/* ========================================
+   THEME-AWARE GLASS NAVBAR
+======================================== */
+
+.glass-navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+
+  background: var(--navbar-glass);
+  border-bottom: 1px solid var(--navbar-border);
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 30px var(--navbar-shadow);
+
+  transition:
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.glass-navbar.scrolled {
+  background: var(--navbar-glass-scrolled);
+  box-shadow: 0 8px 30px var(--navbar-shadow);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .hero-orb--one {
+    width: 24rem;
+    height: 24rem;
+  }
+
+  .hero-orb--two {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .technology-marquee-group,
+  .technology-marquee-item {
+    gap: 1.5rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-orb,
+  .hero-profile-float,
+  .brass-gradient,
+  .brass-shimmer,
+  .brass-button,
+  .brass-button::after,
+  .technology-marquee-track {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .hero-spotlight {
+    display: none;
+  }
+
+  .section-reveal,
+  .section-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-accent-line::after {
+    transition: none;
+  }
+
+  .brass-button {
+    background-position: 50% 50%;
+  }
 }

@@ -36,7 +36,10 @@ class ContactMessageCreateView(APIView):
         )
 
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+
+        # Silently discard honeypot submissions.
+        if not serializer.is_spam:
+            serializer.save()
 
         return Response(
             {

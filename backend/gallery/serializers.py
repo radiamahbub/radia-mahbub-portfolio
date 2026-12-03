@@ -5,10 +5,7 @@ from .models import Artwork, Collection
 
 
 class CollectionSerializer(serializers.ModelSerializer):
-    # artwork_count = serializers.IntegerField(
-    #     source="artworks.count",
-    #     read_only=True,
-    # )
+    
     artwork_count = serializers.IntegerField(read_only=True)
 
     class Meta:

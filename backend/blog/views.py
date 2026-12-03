@@ -15,18 +15,21 @@ from .serializers import (
 
 def public_posts_filter():
     """
-    Return posts that are published or scheduled
-    and whose publication date has arrived.
+    Return published or scheduled posts whose publication
+    date has arrived.
     """
+
+    now = timezone.now()
+
     return (
         Q(
             status=BlogPost.Status.PUBLISHED,
-            published_at__lte=timezone.now(),
+            published_at__lte=now,
         )
         |
         Q(
             status=BlogPost.Status.SCHEDULED,
-            published_at__lte=timezone.now(),
+            published_at__lte=now,
         )
     )
 
@@ -91,9 +94,13 @@ class BlogCategoryViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = "slug"
 
     def get_queryset(self):
+        public_posts = BlogPost.objects.filter(
+            public_posts_filter()
+        )
+
         return (
             BlogCategory.objects
-            .filter(posts__in=BlogPost.objects.filter(public_posts_filter()))
+            .filter(posts__in=public_posts)
             .annotate(
                 post_count=Count(
                     "posts",
@@ -102,6 +109,7 @@ class BlogCategoryViewSet(viewsets.ReadOnlyModelViewSet):
                 )
             )
             .distinct()
+            .order_by("sort_order", "name")
         )
 
 
@@ -115,9 +123,13 @@ class BlogTagViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = "slug"
 
     def get_queryset(self):
+        public_posts = BlogPost.objects.filter(
+            public_posts_filter()
+        )
+
         return (
             BlogTag.objects
-            .filter(posts__in=BlogPost.objects.filter(public_posts_filter()))
+            .filter(posts__in=public_posts)
             .annotate(
                 post_count=Count(
                     "posts",
@@ -126,4 +138,5 @@ class BlogTagViewSet(viewsets.ReadOnlyModelViewSet):
                 )
             )
             .distinct()
+            .order_by("name")
         )
