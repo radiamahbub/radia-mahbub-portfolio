@@ -7,6 +7,7 @@ from pathlib import Path
 
 from decouple import config, Csv
 
+import cloudinary
 
 # --------------------------------------------------
 # BASE
@@ -342,9 +343,21 @@ SPECTACULAR_SETTINGS = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# --------------------------------------------------
+# CLOUDINARY
+# --------------------------------------------------
+
 CLOUDINARY_STORAGE = {
     "CLOUD_NAME": config("CLOUDINARY_CLOUD_NAME", default=""),
     "API_KEY": config("CLOUDINARY_API_KEY", default=""),
     "API_SECRET": config("CLOUDINARY_API_SECRET", default=""),
     "SECURE": True,
 }
+
+# Configure the Cloudinary Python SDK.
+cloudinary.config(
+    cloud_name=CLOUDINARY_STORAGE["CLOUD_NAME"],
+    api_key=CLOUDINARY_STORAGE["API_KEY"],
+    api_secret=CLOUDINARY_STORAGE["API_SECRET"],
+    secure=True,
+)

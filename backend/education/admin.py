@@ -146,7 +146,6 @@ class CertificationAdmin(admin.ModelAdmin):
     readonly_fields = (
         "created_at",
         "certificate_preview_display",
-        "certificate_preview",
     )
 
     ordering = ("-issued_on", "sort_order")
@@ -178,7 +177,6 @@ class CertificationAdmin(admin.ModelAdmin):
                     "credential_id",
                     "credential_url",
                     "certificate_file",
-                    "certificate_preview",
                     "certificate_preview_display",
                 )
             },

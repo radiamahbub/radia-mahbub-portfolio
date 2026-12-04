@@ -2,7 +2,9 @@
 from io import BytesIO
 from pathlib import Path
 
+import pymupdf
 from PIL import Image, ImageDraw, ImageFont
+from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 
 
@@ -47,7 +49,6 @@ def watermark_certificate_preview(uploaded_file):
     box_width = text_width + padding_x * 2
     box_height = text_height + padding_y * 2
 
-    # Keep the watermark within the image boundaries.
     scale = min(
         1,
         (width - 2 * margin) / box_width if width > 2 * margin else 0,
@@ -103,3 +104,64 @@ def watermark_certificate_preview(uploaded_file):
     filename = f"{original_name}-watermarked.png"
 
     return ContentFile(output.read(), name=filename)
+
+
+def generate_certificate_preview(pdf_file):
+    """
+    Convert the first page of a PDF certificate into a
+    watermarked PNG preview.
+    """
+
+    if pdf_file.size > 20 * 1024 * 1024:
+        raise ValidationError(
+            "Certificate PDF cannot exceed 20 MB."
+        )
+
+    pdf_file.seek(0)
+
+    try:
+        pdf_bytes = pdf_file.read()
+
+        with pymupdf.open(
+            stream=pdf_bytes,
+            filetype="pdf",
+        ) as document:
+
+            if document.page_count < 1:
+                raise ValidationError(
+                    "The certificate PDF contains no pages."
+                )
+
+            page = document.load_page(0)
+
+            # Render at a good resolution without creating
+            # unnecessarily huge preview images.
+            scale = min(
+                2.0,
+                1600 / max(page.rect.width, page.rect.height, 1),
+            )
+            matrix = pymupdf.Matrix(scale, scale)
+
+            pixmap = page.get_pixmap(
+                matrix=matrix,
+                alpha=False,
+            )
+
+            preview_bytes = pixmap.tobytes("png")
+
+    except ValidationError:
+        raise
+    except Exception as error:
+        raise ValidationError(
+            "Could not generate a preview from this PDF. "
+            "Please upload a valid, readable certificate PDF."
+        ) from error
+    finally:
+        pdf_file.seek(0)
+
+    preview = ContentFile(
+        preview_bytes,
+        name=f"{Path(pdf_file.name).stem}-preview.png",
+    )
+
+    return watermark_certificate_preview(preview)

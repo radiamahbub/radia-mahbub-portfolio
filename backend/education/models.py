@@ -1,54 +1,55 @@
-
-from io import BytesIO
-
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
+from django.utils.deconstruct import deconstructible
 from PIL import Image, UnidentifiedImageError
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.files.storage import FileSystemStorage
 from django.core.validators import FileExtensionValidator
 from django.db import models
-from django.utils.deconstruct import deconstructible
 
-from .utils import watermark_certificate_preview
-
-
-@deconstructible
-class PrivateCertificateStorage(FileSystemStorage):
-    def __init__(self, *args, **kwargs):
-        kwargs["location"] = settings.PRIVATE_MEDIA_ROOT
-        kwargs["base_url"] = None
-        super().__init__(*args, **kwargs)
-
-
-private_certificate_storage = PrivateCertificateStorage()
+from .storage import PrivateCloudinaryStorage
+from .utils import generate_certificate_preview
 
 
 def validate_pdf_content(uploaded_file):
-    """Check that an uploaded file has a PDF signature."""
+    """Validate PDF signature and file size."""
 
     if uploaded_file.size > 20 * 1024 * 1024:
-        raise ValidationError("Certificate PDF cannot exceed 20 MB.")
+        raise ValidationError(
+            "Certificate PDF cannot exceed 20 MB."
+        )
 
     position = uploaded_file.tell()
 
     try:
         uploaded_file.seek(0)
-        signature = uploaded_file.read(5)
 
-        if signature != b"%PDF-":
+        if uploaded_file.read(5) != b"%PDF-":
             raise ValidationError(
                 "The uploaded certificate must be a valid PDF file."
             )
     finally:
         uploaded_file.seek(position)
 
+@deconstructible
+class PrivateCertificateStorage(FileSystemStorage):
+    """
+    Legacy storage reference retained for migration 0002.
+    New certificate uploads use PrivateCloudinaryStorage.
+    """
+
+    def __init__(self, *args, **kwargs):
+        kwargs["location"] = settings.PRIVATE_MEDIA_ROOT
+        kwargs["base_url"] = None
+        super().__init__(*args, **kwargs)
 
 def validate_preview_image(uploaded_file):
-    """Validate the actual image format and its dimensions."""
+    """Validate the actual preview image format and dimensions."""
 
     if uploaded_file.size > 10 * 1024 * 1024:
-        raise ValidationError("Certificate preview cannot exceed 10 MB.")
+        raise ValidationError(
+            "Certificate preview cannot exceed 10 MB."
+        )
 
     position = uploaded_file.tell()
 
@@ -63,16 +64,20 @@ def validate_preview_image(uploaded_file):
 
             if image.width < 50 or image.height < 50:
                 raise ValidationError(
-                    "Certificate preview dimensions are too small."
+                    "Preview image dimensions are too small."
                 )
 
             image.verify()
 
     except ValidationError:
         raise
-    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+    except (
+        UnidentifiedImageError,
+        OSError,
+        Image.DecompressionBombError,
+    ):
         raise ValidationError(
-            "The uploaded certificate preview is not a valid image."
+            "The certificate preview is not a valid image."
         )
     finally:
         uploaded_file.seek(position)
@@ -119,11 +124,14 @@ class Education(models.Model):
     def clean(self):
         super().clean()
 
-        if self.start_date and self.end_date:
-            if self.end_date < self.start_date:
-                raise ValidationError({
-                    "end_date": "End date cannot be before start date."
-                })
+        if (
+            self.start_date
+            and self.end_date
+            and self.end_date < self.start_date
+        ):
+            raise ValidationError({
+                "end_date": "End date cannot be before start date."
+            })
 
 
 class Certification(models.Model):
@@ -137,11 +145,14 @@ class Certification(models.Model):
     credential_url = models.URLField(blank=True)
 
     certificate_file = models.FileField(
-        storage=private_certificate_storage,
-        upload_to="education/certificates/",
+        storage=PrivateCloudinaryStorage(),
+        upload_to="",
+        max_length=255,
         blank=True,
         null=True,
-        validators=[FileExtensionValidator(["pdf"])],
+        validators=[
+            FileExtensionValidator(["pdf"]),
+        ],
     )
 
     certificate_preview = models.ImageField(
@@ -169,30 +180,50 @@ class Certification(models.Model):
     def clean(self):
         super().clean()
 
-        if self.issued_on and self.expires_on:
-            if self.expires_on < self.issued_on:
-                raise ValidationError({
-                    "expires_on": "Expiry date cannot be before issue date."
-                })
+        if (
+            self.issued_on
+            and self.expires_on
+            and self.expires_on < self.issued_on
+        ):
+            raise ValidationError({
+                "expires_on": "Expiry date cannot be before issue date."
+            })
 
-        if self.certificate_file:
-            try:
-                validate_pdf_content(self.certificate_file)
-            except ValidationError as error:
-                raise ValidationError({
-                    "certificate_file": error.messages
-                })
+        # Validate the actual PDF only while it is a new upload.
+        # Existing private Cloudinary files are not downloaded
+        # during ordinary model validation.
+        if (
+            self.certificate_file
+            and not self.certificate_file._committed
+        ):
+            validate_pdf_content(self.certificate_file)
 
-        if self.certificate_preview:
-            try:
-                validate_preview_image(self.certificate_preview)
-            except ValidationError as error:
-                raise ValidationError({
-                    "certificate_preview": error.messages
-                })
+        # Validate newly generated preview images.
+        if (
+            self.certificate_preview
+            and not self.certificate_preview._committed
+        ):
+            validate_preview_image(self.certificate_preview)
 
     def save(self, *args, **kwargs):
-        # Validate before processing or saving uploaded files.
+        """
+        When a new PDF is uploaded:
+        1. Generate a first-page PNG preview.
+        2. Apply the watermark.
+        3. Save the PDF privately and the preview publicly.
+        """
+
+        new_pdf_uploaded = (
+            self.certificate_file
+            and not self.certificate_file._committed
+        )
+
+        if new_pdf_uploaded:
+            self.certificate_preview = generate_certificate_preview(
+                self.certificate_file
+            )
+
+        # Validate before saving either file.
         self.full_clean()
 
         old_preview_name = None
@@ -205,49 +236,42 @@ class Certification(models.Model):
                 .first()
             )
 
+        old_pdf_name = None
+
+        if self.pk:
+            old_pdf_name = (
+                type(self).objects
+                .filter(pk=self.pk)
+                .values_list("certificate_file", flat=True)
+                .first()
+            )
+
         update_fields = kwargs.get("update_fields")
 
-        preview_is_being_saved = (
-            update_fields is None
-            or "certificate_preview" in update_fields
-        )
-
-        preview_changed = (
-            self.certificate_preview
-            and preview_is_being_saved
-            and (
-                self._state.adding
-                or old_preview_name != self.certificate_preview.name
+        if update_fields is not None and new_pdf_uploaded:
+            kwargs["update_fields"] = (
+                set(update_fields)
+                | {"certificate_file", "certificate_preview"}
             )
-        )
-
-        if preview_changed:
-            try:
-                self.certificate_preview = watermark_certificate_preview(
-                    self.certificate_preview
-                )
-            except Exception as error:
-                raise ValidationError({
-                    "certificate_preview": (
-                        f"Could not process certificate preview: {error}"
-                    )
-                }) from error
-
-            if update_fields is not None:
-                kwargs["update_fields"] = (
-                    set(update_fields) | {"certificate_preview"}
-                )
 
         try:
             super().save(*args, **kwargs)
 
         except Exception:
-            # Clean up a newly stored preview if the database save fails.
+            # Remove newly uploaded files if the database save fails.
             if (
-                preview_changed
+                new_pdf_uploaded
+                and self.certificate_file
+                and self.certificate_file._committed
+            ):
+                self.certificate_file.storage.delete(
+                    self.certificate_file.name
+                )
+
+            if (
+                new_pdf_uploaded
                 and self.certificate_preview
                 and self.certificate_preview._committed
-                and self.certificate_preview.name != old_preview_name
             ):
                 self.certificate_preview.storage.delete(
                     self.certificate_preview.name
@@ -255,10 +279,9 @@ class Certification(models.Model):
 
             raise
 
-        # Delete the old preview only after the new one is saved.
-        if (
-            preview_changed
-            and old_preview_name
-            and old_preview_name != self.certificate_preview.name
-        ):
+        # Delete the previous files only after the new record is saved.
+        if new_pdf_uploaded and old_pdf_name:
+            self.certificate_file.storage.delete(old_pdf_name)
+
+        if new_pdf_uploaded and old_preview_name:
             self.certificate_preview.storage.delete(old_preview_name)
