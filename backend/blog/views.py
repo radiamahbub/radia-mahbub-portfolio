@@ -84,6 +84,7 @@ class BlogPostViewSet(viewsets.ReadOnlyModelViewSet):
         return BlogPostListSerializer
 
 
+
 class BlogCategoryViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Public API for categories containing public articles.
@@ -94,6 +95,8 @@ class BlogCategoryViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = "slug"
 
     def get_queryset(self):
+        now = timezone.now()
+
         public_posts = BlogPost.objects.filter(
             public_posts_filter()
         )
@@ -104,13 +107,25 @@ class BlogCategoryViewSet(viewsets.ReadOnlyModelViewSet):
             .annotate(
                 post_count=Count(
                     "posts",
-                    filter=public_posts_filter(),
+                    filter=(
+                        Q(
+                            posts__status=BlogPost.Status.PUBLISHED,
+                            posts__published_at__lte=now,
+                        )
+                        |
+                        Q(
+                            posts__status=BlogPost.Status.SCHEDULED,
+                            posts__published_at__lte=now,
+                        )
+                    ),
                     distinct=True,
                 )
             )
             .distinct()
             .order_by("sort_order", "name")
         )
+
+
 
 
 class BlogTagViewSet(viewsets.ReadOnlyModelViewSet):
@@ -123,6 +138,8 @@ class BlogTagViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = "slug"
 
     def get_queryset(self):
+        now = timezone.now()
+
         public_posts = BlogPost.objects.filter(
             public_posts_filter()
         )
@@ -133,7 +150,17 @@ class BlogTagViewSet(viewsets.ReadOnlyModelViewSet):
             .annotate(
                 post_count=Count(
                     "posts",
-                    filter=public_posts_filter(),
+                    filter=(
+                        Q(
+                            posts__status=BlogPost.Status.PUBLISHED,
+                            posts__published_at__lte=now,
+                        )
+                        |
+                        Q(
+                            posts__status=BlogPost.Status.SCHEDULED,
+                            posts__published_at__lte=now,
+                        )
+                    ),
                     distinct=True,
                 )
             )
