@@ -119,7 +119,7 @@ export default function ResumePage() {
           />
 
           <SectionReveal>
-            <div className="relative mx-auto grid max-w-7xl items-start gap-12 pt-12 pb-20 sm:px-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-12 lg:pt-16 lg:pb-24">
+            <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-5 pt-12 pb-20 sm:px-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-12 lg:pt-16 lg:pb-24">
 
               {/* Hero content */}
               <div className="max-w-3xl">
