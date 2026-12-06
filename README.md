@@ -1,29 +1,29 @@
 # ✦ Radia Mahbub — Personal Developer Portfolio
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Full--Stack-Development-E2C277?style=for-the-badge&labelColor=151311](https://img.shields.io/badge/Full--Stack-Development-E2C277?style=for-the-badge\&labelColor=151311)" alt="Full Stack Development" />
-&#x20; \<img src="[https://img.shields.io/badge/Django-Powered-092E20?style=for-the-badge&logo=django&logoColor=white](https://img.shields.io/badge/Django-Powered-092E20?style=for-the-badge\&logo=django\&logoColor=white)" alt="Django" />
-&#x20; \<img src="[https://img.shields.io/badge/React-Driven-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-Driven-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" alt="React" />
-&#x20; \<img src="[https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" alt="TypeScript" />
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Full--Stack-Development-E2C277?style=for-the-badge&labelColor=151311" alt="Full Stack Development" />
+  <img src="https://img.shields.io/badge/Django-Powered-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+  <img src="https://img.shields.io/badge/React-Driven-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+</p>
 
-\<p align="center">
-&#x20; \<br />
-&#x20; \<strong>Engineering ideas into meaningful digital experiences.\</strong>
-&#x20; \<br />\<br />
-&#x20; A personal space for software engineering, technology, creativity, and continuous growth.
-&#x20; \<br />\<br />
-&#x20; \<a href="[https://coderadia.dev](https://coderadia.dev)">\<strong>✧ Explore Portfolio\</strong>\</a>
-&#x20; \&nbsp; · \&nbsp;
-&#x20; \<a href="[https://github.com/radiamahbub/radia-mahbub-portfolio](https://github.com/radiamahbub/radia-mahbub-portfolio)">\<strong>⌘ Source Code\</strong>\</a>
-&#x20; \&nbsp; · \&nbsp;
-&#x20; \<a href="[https://radia-mahbub-portfolio.onrender.com/api/docs/](https://radia-mahbub-portfolio.onrender.com/api/docs/)">\<strong>↗ API Documentation\</strong>\</a>
-&#x20; \<br />\<br />
-&#x20; \<img src="[https://img.shields.io/badge/Design-Warm%20Charcoal%20%26%20Brass-E2C277?style=flat-square&labelColor=262220](https://img.shields.io/badge/Design-Warm%20Charcoal%20%26%20Brass-E2C277?style=flat-square\&labelColor=262220)" alt="Design System" />
-&#x20; \<img src="[https://img.shields.io/badge/Architecture-Decoupled-8B9D83?style=flat-square&labelColor=262220](https://img.shields.io/badge/Architecture-Decoupled-8B9D83?style=flat-square\&labelColor=262220)" alt="Architecture" />
-&#x20; \<img src="[https://img.shields.io/badge/Deployment-Full--Stack-E0795A?style=flat-square&labelColor=262220](https://img.shields.io/badge/Deployment-Full--Stack-E0795A?style=flat-square\&labelColor=262220)" alt="Deployment" />
-\</p>
+<p align="center">
+  <br />
+  <strong>Engineering ideas into meaningful digital experiences.</strong>
+  <br /><br />
+  A personal space for software engineering, technology, creativity, and continuous growth.
+  <br /><br />
+  <a href="https://coderadia.dev"><strong>✧ Explore Portfolio</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/radiamahbub/radia-mahbub-portfolio"><strong>⌘ Source Code</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://radia-mahbub-portfolio.onrender.com/api/docs/"><strong>↗ API Documentation</strong></a>
+  <br /><br />
+  <img src="https://img.shields.io/badge/Design-Warm%20Charcoal%20%26%20Brass-E2C277?style=flat-square&labelColor=262220" alt="Design System" />
+  <img src="https://img.shields.io/badge/Architecture-Decoupled-8B9D83?style=flat-square&labelColor=262220" alt="Architecture" />
+  <img src="https://img.shields.io/badge/Deployment-Full--Stack-E0795A?style=flat-square&labelColor=262220" alt="Deployment" />
+</p>
 
 ---
 
@@ -45,26 +45,26 @@ Every part of the project is designed with intention — from its architecture a
 
 ## 🌐 Explore the Portfolio
 
-\<p align="center">
-&#x20; \<a href="[https://coderadia.dev](https://coderadia.dev)">
-&#x20;   \<img src="[https://img.shields.io/badge/Visit%20Portfolio-coderadia.dev-E2C277?style=for-the-badge&labelColor=151311](https://img.shields.io/badge/Visit%20Portfolio-coderadia.dev-E2C277?style=for-the-badge\&labelColor=151311)" alt="Visit coderadia.dev" />
-&#x20; \</a>
-&#x20; \<a href="[https://github.com/radiamahbub](https://github.com/radiamahbub)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://coderadia.dev">
+    <img src="https://img.shields.io/badge/Visit%20Portfolio-coderadia.dev-E2C277?style=for-the-badge&labelColor=151311" alt="Visit Portfolio" />
+  </a>
+  <a href="https://github.com/radiamahbub">
+    <img src="https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
 
-| Resource             | Link                                                                       |
-| -------------------- | -------------------------------------------------------------------------- |
-| ✦ Primary Portfolio  | [coderadia.dev](https://coderadia.dev)                                     |
-| 🌐 www Domain        | [www.coderadia.dev](https://www.coderadia.dev)                             |
-| ⚡ Vercel Deployment  | [Portfolio Frontend](https://radia-mahbub-portfolio.vercel.app/)           |
-| 🐍 Backend Service   | [Render Backend](https://radia-mahbub-portfolio.onrender.com/)             |
-| 🔌 REST API          | [API Base URL](https://radia-mahbub-portfolio.onrender.com/api/)           |
-| 📘 API Documentation | [Swagger UI](https://radia-mahbub-portfolio.onrender.com/api/docs/)        |
-| 📄 API Schema        | [OpenAPI Schema](https://radia-mahbub-portfolio.onrender.com/api/schema/)  |
-| 💚 Health Check      | [Backend Health](https://radia-mahbub-portfolio.onrender.com/healthz/)     |
-| 💻 Source Code       | [GitHub Repository](https://github.com/radiamahbub/radia-mahbub-portfolio) |
+| Resource | Link |
+|---|---|
+| ✦ Primary Portfolio | [coderadia.dev](https://coderadia.dev) |
+| 🌐 WWW Domain | [www.coderadia.dev](https://www.coderadia.dev) |
+| ⚡ Vercel Deployment | [Portfolio Frontend](https://radia-mahbub-portfolio.vercel.app/) |
+| 🐍 Backend Service | [Render Backend](https://radia-mahbub-portfolio.onrender.com/) |
+| 🔌 REST API | [API Base URL](https://radia-mahbub-portfolio.onrender.com/api/) |
+| 📘 API Documentation | [Swagger UI](https://radia-mahbub-portfolio.onrender.com/api/docs/) |
+| 📄 API Schema | [OpenAPI Schema](https://radia-mahbub-portfolio.onrender.com/api/schema/) |
+| 💚 Health Check | [Backend Health](https://radia-mahbub-portfolio.onrender.com/healthz/) |
+| 💻 Source Code | [GitHub Repository](https://github.com/radiamahbub/radia-mahbub-portfolio) |
 
 ---
 
@@ -72,53 +72,29 @@ Every part of the project is designed with intention — from its architecture a
 
 The portfolio is organized around professional presentation, dynamic content, and a thoughtful user experience.
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>👩‍💻 Professional Identity\</h3>
-&#x20;     Presenting my background, technical skills, experience, education, and professional journey.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🚀 Project Case Studies\</h3>
-&#x20;     Showcasing development projects through their problems, solutions, features, technologies, and outcomes.
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>✍️ Technical Writing\</h3>
-&#x20;     A dedicated blog for software development, learning experiences, technology, and personal reflections.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🎨 Creative Gallery\</h3>
-&#x20;     A curated space for artwork and selected creative work.
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>⚙️ Dynamic Administration\</h3>
-&#x20;     Centralized content management through Django Admin and database-driven APIs.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>📱 Responsive Experience\</h3>
-&#x20;     Carefully structured layouts, theme switching, subtle motion, and responsive interactions.
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+| Feature | Description |
+|---|---|
+| 👩‍💻 Professional Identity | Presenting my background, technical skills, experience, education, and professional journey. |
+| 🚀 Project Case Studies | Showcasing development projects through their problems, solutions, features, technologies, and outcomes. |
+| ✍️ Technical Writing | A dedicated blog for software development, learning experiences, technology, and personal reflections. |
+| 🎨 Creative Gallery | A curated space for artwork and selected creative work. |
+| ⚙️ Dynamic Administration | Centralized content management through Django Admin and database-driven APIs. |
+| 📱 Responsive Experience | Carefully structured layouts, theme switching, subtle motion, and responsive interactions. |
 
 ### 🌿 Portfolio Sections
 
-| Section                   | What You'll Find                                  |
-| ------------------------- | ------------------------------------------------- |
-| 🏠 Home                   | Introduction and selected portfolio highlights    |
-| 👩 About Me               | Background, interests, and development philosophy |
-| 🛠️ Skills & Technologies | Technical skills and technology categories        |
-| 🚀 Projects               | Development projects and detailed case studies    |
-| 💼 Experience             | Professional and practical experience             |
-| 🎓 Education              | Academic background and certifications            |
-| 📄 Resume                 | Resume information and document access            |
-| ✍️ Blog                   | Technical articles and personal reflections       |
-| 🎨 Gallery                | Selected artwork and creative work                |
-| 💌 Contact                | A way to connect and get in touch                 |
+| Section | What You'll Find |
+|---|---|
+| 🏠 Home | Introduction and selected portfolio highlights |
+| 👩 About Me | Background, interests, and development philosophy |
+| 🛠️ Skills & Technologies | Technical skills and technology categories |
+| 🚀 Projects | Development projects and detailed case studies |
+| 💼 Experience | Professional and practical experience |
+| 🎓 Education | Academic background and certifications |
+| 📄 Resume | Resume information and document access |
+| ✍️ Blog | Technical articles and personal reflections |
+| 🎨 Gallery | Selected artwork and creative work |
+| 💌 Contact | A way to connect and get in touch |
 
 ---
 
@@ -128,78 +104,86 @@ A combination of modern frontend technologies, Python-based backend development,
 
 ### 🎨 Frontend
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=flat-square\&logo=react\&logoColor=61DAFB)" alt="React" />
-&#x20; \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" alt="TypeScript" />
-&#x20; \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite" />
-&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS" />
-&#x20; \<img src="[https://img.shields.io/badge/Motion-000000?style=flat-square&logo=framer&logoColor=white](https://img.shields.io/badge/Motion-000000?style=flat-square\&logo=framer\&logoColor=white)" alt="Motion" />
-&#x20; \<img src="[https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white](https://img.shields.io/badge/React_Router-CA4245?style=flat-square\&logo=reactrouter\&logoColor=white)" alt="React Router" />
-&#x20; \<img src="[https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square\&logo=reactquery\&logoColor=white)" alt="TanStack Query" />
-&#x20; \<img src="[https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white](https://img.shields.io/badge/Axios-5A29E4?style=flat-square\&logo=axios\&logoColor=white)" alt="Axios" />
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Motion-000000?style=flat-square" alt="Motion" />
+  <img src="https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router" />
+  <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Query" />
+  <img src="https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white" alt="Axios" />
+</p>
 
-| Technology       | Role                                       |
-| ---------------- | ------------------------------------------ |
-| React 19         | Component-based UI development             |
-| TypeScript       | Static typing and maintainable code        |
-| Vite 8           | Development server and production bundling |
-| Tailwind CSS 4   | Utility-first styling                      |
-| Motion           | Animations and transitions                 |
-| React Router 7   | Client-side routing                        |
-| TanStack Query 5 | Server-state management                    |
-| Axios            | API communication                          |
-| React Markdown   | Markdown rendering                         |
-| Remark GFM       | GitHub Flavored Markdown                   |
-| Lucide React     | Interface icons                            |
+| Technology | Role |
+|---|---|
+| React 19 | Component-based UI development |
+| TypeScript | Static typing and maintainable code |
+| Vite 8 | Development server and production bundling |
+| Tailwind CSS 4 | Utility-first styling |
+| Motion | Animations and transitions |
+| React Router 7 | Client-side routing |
+| TanStack Query 5 | Server-state management |
+| Axios | API communication |
+| React Markdown | Markdown rendering |
+| Remark GFM | GitHub Flavored Markdown |
+| Lucide React | Interface icons |
 
 ### 🐍 Backend
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python" />
-&#x20; \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django\&logoColor=white)" alt="Django" />
-&#x20; \<img src="[https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/DRF-A30000?style=flat-square\&logo=django\&logoColor=white)" alt="Django REST Framework" />
-&#x20; \<img src="[https://img.shields.io/badge/Gunicorn-499848?style=flat-square&logo=gunicorn&logoColor=white](https://img.shields.io/badge/Gunicorn-499848?style=flat-square\&logo=gunicorn\&logoColor=white)" alt="Gunicorn" />
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" alt="Django" />
+  <img src="https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white" alt="Django REST Framework" />
+  <img src="https://img.shields.io/badge/Gunicorn-499848?style=flat-square&logo=gunicorn&logoColor=white" alt="Gunicorn" />
+</p>
 
-| Technology            | Role                                       |
-| --------------------- | ------------------------------------------ |
-| Python                | Backend programming                        |
-| Django 6.1            | Web framework and application architecture |
-| Django REST Framework | REST API development                       |
-| drf-spectacular       | OpenAPI schema and Swagger documentation   |
-| django-cors-headers   | Cross-origin request configuration         |
-| python-decouple       | Environment-based settings                 |
-| Pillow                | Image processing                           |
-| PyMuPDF               | PDF-related processing support             |
-| Gunicorn              | Production WSGI server                     |
-| WhiteNoise            | Static file serving                        |
+| Technology | Role |
+|---|---|
+| Python | Backend programming |
+| Django 6.1 | Web framework and application architecture |
+| Django REST Framework | REST API development |
+| drf-spectacular | OpenAPI schema and Swagger documentation |
+| django-cors-headers | Cross-origin request configuration |
+| python-decouple | Environment-based settings |
+| Pillow | Image processing |
+| PyMuPDF | PDF-related processing support |
+| Gunicorn | Production WSGI server |
+| WhiteNoise | Static file serving |
 
 ### 🗄️ Database & Media
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square\&logo=postgresql\&logoColor=white)" alt="PostgreSQL" />
-&#x20; \<img src="[https://img.shields.io/badge/Neon-00E599?style=flat-square&logo=neon&logoColor=black](https://img.shields.io/badge/Neon-00E599?style=flat-square\&logo=neon\&logoColor=black)" alt="Neon" />
-&#x20; \<img src="[https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square\&logo=cloudinary\&logoColor=white)" alt="Cloudinary" />
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Neon-00E599?style=flat-square&logo=neon&logoColor=black" alt="Neon" />
+  <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white" alt="Cloudinary" />
+</p>
 
-| Technology | Role                                 |
-| ---------- | ------------------------------------ |
-| PostgreSQL | Relational database                  |
-| psycopg    | PostgreSQL adapter                   |
-| Neon       | Hosted PostgreSQL                    |
-| Cloudinary | Production media storage             |
+| Technology | Role |
+|---|---|
+| PostgreSQL | Relational database |
+| psycopg | PostgreSQL adapter |
+| Neon | Hosted PostgreSQL |
+| Cloudinary | Production media storage |
 | Django ORM | Database access and model management |
 
 ### ☁️ Development & Deployment
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=flat-square\&logo=git\&logoColor=white)" alt="Git" />
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=flat-square\&logo=github\&logoColor=white)" alt="GitHub" />
-&#x20; \<img src="[https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white](https://img.shields.io/badge/Vercel-000000?style=flat-square\&logo=vercel\&logoColor=white)" alt="Vercel" />
-&#x20; \<img src="[https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black](https://img.shields.io/badge/Render-46E3B7?style=flat-square\&logo=render\&logoColor=black)" alt="Render" />
-&#x20; \<img src="[https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square\&logo=cloudflare\&logoColor=white)" alt="Cloudflare" />
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render" />
+  <img src="https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare" />
+</p>
+
+| Technology | Role |
+|---|---|
+| Git | Version control |
+| GitHub | Source code management |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| Cloudflare | Domain and DNS management |
 
 ---
 
@@ -216,6 +200,7 @@ flowchart TB
         Router["React Router"]
         Query["TanStack Query"]
         Axios["Axios API Client"]
+
         UI --> Router
         UI --> Query
         Query --> Axios
@@ -241,6 +226,7 @@ flowchart TB
         API --> Gallery
         API --> Blog
         API --> Contact
+
         Admin --> Portfolio
         Admin --> Projects
         Admin --> Skills
@@ -258,6 +244,7 @@ flowchart TB
 
     Visitor --> UI
     Axios --> API
+
     Portfolio --> DB
     Projects --> DB
     Skills --> DB
@@ -266,6 +253,7 @@ flowchart TB
     Gallery --> DB
     Blog --> DB
     Contact --> DB
+
     Projects --> Media
     Gallery --> Media
     Blog --> Media
@@ -273,14 +261,14 @@ flowchart TB
 
 ### 🔍 Architecture Responsibilities
 
-| Layer          | Responsibilities                                                           |
-| -------------- | -------------------------------------------------------------------------- |
-| Frontend       | User interface, routing, responsive presentation, and interactions         |
-| API            | Communication between the frontend and backend                             |
-| Backend        | Business logic, validation, content visibility, and application operations |
-| Database       | Persistent structured application data                                     |
-| Media Storage  | Production media and uploaded content                                      |
-| Administration | Centralized content management through Django Admin                        |
+| Layer | Responsibilities |
+|---|---|
+| Frontend | User interface, routing, responsive presentation, and interactions |
+| API | Communication between the frontend and backend |
+| Backend | Business logic, validation, content visibility, and application operations |
+| Database | Persistent structured application data |
+| Media Storage | Production media and uploaded content |
+| Administration | Centralized content management through Django Admin |
 
 ---
 
@@ -288,18 +276,18 @@ flowchart TB
 
 The Django backend is separated into focused applications to keep responsibilities organized and maintainable.
 
-| Application  | Responsibility                                      |
-| ------------ | --------------------------------------------------- |
-| `portfolio`  | Profile, social links, and shared utilities         |
-| `skills`     | Skills and skill categories                         |
-| `projects`   | Projects, case studies, and project images          |
-| `experience` | Professional experience                             |
-| `education`  | Education and certifications                        |
-| `gallery`    | Artworks and collections                            |
-| `contact`    | Contact submissions and spam protection             |
-| `blog`       | Posts, categories, tags, and publishing logic       |
-| `api`        | Central API routing and endpoint registration       |
-| `config`     | Django settings, URLs, WSGI, and ASGI configuration |
+| Application | Responsibility |
+|---|---|
+| `portfolio` | Profile, social links, and shared utilities |
+| `skills` | Skills and skill categories |
+| `projects` | Projects, case studies, and project images |
+| `experience` | Professional experience |
+| `education` | Education and certifications |
+| `gallery` | Artworks and collections |
+| `contact` | Contact submissions and spam protection |
+| `blog` | Posts, categories, tags, and publishing logic |
+| `api` | Central API routing and endpoint registration |
+| `config` | Django settings, URLs, WSGI, and ASGI configuration |
 
 ---
 
@@ -309,71 +297,71 @@ The application API is served under the `/api/` prefix.
 
 ### 👤 Portfolio
 
-| Method | Endpoint        | Description                              |
-| ------ | --------------- | ---------------------------------------- |
-| `GET`  | `/api/profile/` | Retrieve profile and active social links |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/profile/` | Retrieve profile and active social links |
 
 ### 🛠️ Skills
 
-| Method | Endpoint                 | Description               |
-| ------ | ------------------------ | ------------------------- |
-| `GET`  | `/api/skills/`           | Retrieve skills           |
-| `GET`  | `/api/skill-categories/` | Retrieve skill categories |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/skills/` | Retrieve skills |
+| `GET` | `/api/skill-categories/` | Retrieve skill categories |
 
 ### 🚀 Projects
 
-| Method | Endpoint                | Description                    |
-| ------ | ----------------------- | ------------------------------ |
-| `GET`  | `/api/projects/`        | Retrieve published projects    |
-| `GET`  | `/api/projects/{slug}/` | Retrieve an individual project |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/projects/` | Retrieve published projects |
+| `GET` | `/api/projects/{slug}/` | Retrieve an individual project |
 
 **Supported filters:** `featured`, `status`, `technology`
 
 ### 💼 Experience
 
-| Method | Endpoint           | Description                      |
-| ------ | ------------------ | -------------------------------- |
-| `GET`  | `/api/experience/` | Retrieve professional experience |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/experience/` | Retrieve professional experience |
 
 ### 🎓 Education & Certifications
 
-| Method | Endpoint               | Description                |
-| ------ | ---------------------- | -------------------------- |
-| `GET`  | `/api/education/`      | Retrieve education records |
-| `GET`  | `/api/certifications/` | Retrieve certifications    |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/education/` | Retrieve education records |
+| `GET` | `/api/certifications/` | Retrieve certifications |
 
 ### 🎨 Gallery
 
-| Method | Endpoint            | Description                  |
-| ------ | ------------------- | ---------------------------- |
-| `GET`  | `/api/artworks/`    | Retrieve artwork             |
-| `GET`  | `/api/collections/` | Retrieve gallery collections |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/artworks/` | Retrieve artwork |
+| `GET` | `/api/collections/` | Retrieve gallery collections |
 
 ### ✍️ Blog
 
-| Method | Endpoint                  | Description                       |
-| ------ | ------------------------- | --------------------------------- |
-| `GET`  | `/api/blog/posts/`        | Retrieve publicly available posts |
-| `GET`  | `/api/blog/posts/{slug}/` | Retrieve an individual post       |
-| `GET`  | `/api/blog/categories/`   | Retrieve blog categories          |
-| `GET`  | `/api/blog/tags/`         | Retrieve blog tags                |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/blog/posts/` | Retrieve publicly available posts |
+| `GET` | `/api/blog/posts/{slug}/` | Retrieve an individual post |
+| `GET` | `/api/blog/categories/` | Retrieve blog categories |
+| `GET` | `/api/blog/tags/` | Retrieve blog tags |
 
 **Supported filters:** `featured`, `category`, `tag`, `q`
 
 ### 💌 Contact
 
-| Method | Endpoint        | Description              |
-| ------ | --------------- | ------------------------ |
+| Method | Endpoint | Description |
+|---|---|---|
 | `POST` | `/api/contact/` | Submit a contact message |
 
 ### ⚙️ System Endpoints
 
-| Endpoint       | Purpose               |
-| -------------- | --------------------- |
-| `/healthz/`    | Backend health check  |
-| `/api/schema/` | OpenAPI schema        |
-| `/api/docs/`   | Swagger UI            |
-| `/admin/`      | Django administration |
+| Endpoint | Purpose |
+|---|---|
+| `/healthz/` | Backend health check |
+| `/api/schema/` | OpenAPI schema |
+| `/api/docs/` | Swagger UI |
+| `/admin/` | Django administration |
 
 Public content endpoints use read-only API views. Contact submissions use a separate public write endpoint with serializer validation, honeypot filtering, and scoped throttling.
 
@@ -403,7 +391,6 @@ Django migrations manage database schema changes, and the production database is
 radia-mahbub-portfolio/
 │
 ├── backend/
-│   │
 │   ├── config/
 │   │   ├── settings.py
 │   │   ├── urls.py
@@ -428,7 +415,6 @@ radia-mahbub-portfolio/
 │   └── manage.py
 │
 ├── frontend/
-│   │
 │   ├── public/
 │   │
 │   ├── src/
@@ -458,33 +444,33 @@ radia-mahbub-portfolio/
 
 The visual language is built around warmth, restraint, editorial typography, and carefully balanced contrast.
 
-\<details>
-\<summary>\<strong>🌑 Dark Theme — Warm Charcoal, Brass and Ember\</strong>\</summary>
+<details>
+<summary><strong>🌑 Dark Theme — Warm Charcoal, Brass and Ember</strong></summary>
 
-| Design Token | Color     |
-| ------------ | --------- |
-| Background   | `#151311` |
-| Surface      | `#262220` |
+| Design Token | Color |
+|---|---|
+| Background | `#151311` |
+| Surface | `#262220` |
 | Primary Text | `#F5F0E8` |
 | Brass Accent | `#E2C277` |
 | Ember Accent | `#E0795A` |
-| Muted Text   | `#A89F92` |
+| Muted Text | `#A89F92` |
 
-\</details>
+</details>
 
-\<details>
-\<summary>\<strong>☀️ Light Theme — Limestone, Brass and Ember\</strong>\</summary>
+<details>
+<summary><strong>☀️ Light Theme — Limestone, Brass and Ember</strong></summary>
 
-| Design Token | Color     |
-| ------------ | --------- |
-| Background   | `#F1ECE2` |
-| Surface      | `#E0D7C6` |
+| Design Token | Color |
+|---|---|
+| Background | `#F1ECE2` |
+| Surface | `#E0D7C6` |
 | Primary Text | `#1C1A17` |
 | Brass Accent | `#BE9444` |
 | Ember Accent | `#C2512F` |
-| Muted Text   | `#6B6358` |
+| Muted Text | `#6B6358` |
 
-\</details>
+</details>
 
 ### ✒️ Typography
 
@@ -677,34 +663,34 @@ The frontend and backend use separate environment configurations.
 
 ### Backend — `backend/.env`
 
-| Variable               | Description                    |
-| ---------------------- | ------------------------------ |
-| `SECRET_KEY`           | Django secret key              |
-| `DEBUG`                | Development or production mode |
-| `ALLOWED_HOSTS`        | Permitted backend hostnames    |
-| `DB_NAME`              | PostgreSQL database name       |
-| `DB_USER`              | Database username              |
-| `DB_PASSWORD`          | Database password              |
-| `DB_HOST`              | Database host                  |
-| `DB_PORT`              | Database port                  |
-| `DB_SSLMODE`           | PostgreSQL SSL mode            |
-| `DB_CONN_MAX_AGE`      | Database connection lifetime   |
-| `CORS_ALLOWED_ORIGINS` | Permitted frontend origins     |
-| `CSRF_TRUSTED_ORIGINS` | Trusted CSRF origins           |
-| `EMAIL_BACKEND`        | Django email backend           |
-| `EMAIL_HOST`           | SMTP server                    |
-| `EMAIL_PORT`           | SMTP port                      |
-| `EMAIL_HOST_USER`      | SMTP username                  |
-| `EMAIL_HOST_PASSWORD`  | SMTP password                  |
-| `EMAIL_USE_TLS`        | SMTP TLS configuration         |
-| `DEFAULT_FROM_EMAIL`   | Default sender address         |
+| Variable | Description |
+|---|---|
+| `SECRET_KEY` | Django secret key |
+| `DEBUG` | Development or production mode |
+| `ALLOWED_HOSTS` | Permitted backend hostnames |
+| `DB_NAME` | PostgreSQL database name |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `DB_HOST` | Database host |
+| `DB_PORT` | Database port |
+| `DB_SSLMODE` | PostgreSQL SSL mode |
+| `DB_CONN_MAX_AGE` | Database connection lifetime |
+| `CORS_ALLOWED_ORIGINS` | Permitted frontend origins |
+| `CSRF_TRUSTED_ORIGINS` | Trusted CSRF origins |
+| `EMAIL_BACKEND` | Django email backend |
+| `EMAIL_HOST` | SMTP server |
+| `EMAIL_PORT` | SMTP port |
+| `EMAIL_HOST_USER` | SMTP username |
+| `EMAIL_HOST_PASSWORD` | SMTP password |
+| `EMAIL_USE_TLS` | SMTP TLS configuration |
+| `DEFAULT_FROM_EMAIL` | Default sender address |
 
 **Production media storage — Cloudinary:**
 
-| Variable                | Description           |
-| ----------------------- | --------------------- |
+| Variable | Description |
+|---|---|
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
-| `CLOUDINARY_API_KEY`    | Cloudinary API key    |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
 
 ### Frontend — `frontend/.env`
@@ -729,24 +715,24 @@ VITE_API_BASE_URL=https://radia-mahbub-portfolio.onrender.com/api
 
 The application uses independent frontend and backend deployments.
 
-| Layer            | Platform        |
-| ---------------- | --------------- |
-| Source Control   | GitHub          |
-| Frontend Hosting | Vercel          |
-| Backend Hosting  | Render          |
-| Database         | Neon PostgreSQL |
-| Media Storage    | Cloudinary      |
-| Domain & DNS     | Cloudflare      |
+| Layer | Platform |
+|---|---|
+| Source Control | GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Database | Neon PostgreSQL |
+| Media Storage | Cloudinary |
+| Domain & DNS | Cloudflare |
 
 ### ⚡ Frontend — Vercel
 
-| Setting              | Configuration       |
-| -------------------- | ------------------- |
-| Root Directory       | `frontend`          |
-| Framework            | Vite                |
-| Install Command      | `npm install`       |
-| Build Command        | `npm run build`     |
-| Output Directory     | `dist`              |
+| Setting | Configuration |
+|---|---|
+| Root Directory | `frontend` |
+| Framework | Vite |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
 | Environment Variable | `VITE_API_BASE_URL` |
 
 ### 🐍 Backend — Render
@@ -791,7 +777,7 @@ Cloudinary provides production media storage for uploaded content. Local develop
 
 The intended primary public domain is:
 
-[**https://coderadia.dev**](https://coderadia.dev)
+**[https://coderadia.dev](https://coderadia.dev)**
 
 Cloudflare manages DNS, while Vercel handles frontend hosting and custom-domain configuration.
 
@@ -882,13 +868,13 @@ Every challenge has been an opportunity to understand the engineering process mo
 
 ## 💫 About the Developer
 
-\<p align="center">
-&#x20; \<strong>RADIA MAHBUB\</strong>
-&#x20; \<br />
-&#x20; \<em>Full-Stack Web Developer\</em>
-&#x20; \<br />\<br />
-&#x20; Interested in software engineering, science, technology, and creating meaningful digital experiences.
-\</p>
+<p align="center">
+  <strong>RADIA MAHBUB</strong>
+  <br />
+  <em>Full-Stack Web Developer</em>
+  <br /><br />
+  Interested in software engineering, science, technology, and creating meaningful digital experiences.
+</p>
 
 I enjoy exploring how technology works, solving development problems, and building useful web applications.
 
@@ -907,8 +893,23 @@ I believe in continuous learning, thoughtful engineering, and creating digital e
 
 ### 🤝 Connect & Explore
 
-\<p align="center">   \<a href="[https://coderadia.dev](https://coderadia.dev)">     \<img src="[https://img.shields.io/badge/Portfolio-coderadia.dev-E2C277?style=for-the-badge&labelColor=151311](https://img.shields.io/badge/Portfolio-coderadia.dev-E2C277?style=for-the-badge\&labelColor=151311)" alt="Portfolio" />   \</a>   \<a href="[https://github.com/radiamahbub](https://github.com/radiamahbub)">     \<img src="[https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />   \</a> \</p>
+<p align="center">
+  <a href="https://coderadia.dev">
+    <img src="https://img.shields.io/badge/Portfolio-coderadia.dev-E2C277?style=for-the-badge&labelColor=151311" alt="Portfolio" />
+  </a>
+  <a href="https://github.com/radiamahbub">
+    <img src="https://img.shields.io/badge/GitHub-Radia%20Mahbub-262220?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
 
 ---
 
-\<p align="center">   \<strong>✦ Designed with intention. Engineered with purpose. ✦\</strong>   \<br />\<br />   \<em>A portfolio is never really finished — it grows with the person behind it.\</em>   \<br />\<br />   © Radia Mahbub   \<br />   \<a href="[https://coderadia.dev](https://coderadia.dev)">coderadia.dev\</a> \</p>
+<p align="center">
+  <strong>✦ Designed with intention. Engineered with purpose. ✦</strong>
+  <br /><br />
+  <em>A portfolio is never really finished — it grows with the person behind it.</em>
+  <br /><br />
+  © Radia Mahbub
+  <br />
+  <a href="https://coderadia.dev">coderadia.dev</a>
+</p>
