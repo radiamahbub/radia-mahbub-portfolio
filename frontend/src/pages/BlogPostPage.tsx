@@ -155,7 +155,7 @@ export default function BlogPostPage() {
       </PageSection>
 
       {post.cover_image && (
-        <PageSection className="pb-12">
+        <PageSection className="pb-4">
           <PageContainer>
             <Reveal>
               <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface">
@@ -173,17 +173,17 @@ export default function BlogPostPage() {
         </PageSection>
       )}
 
-      <PageSection className="py-10 md:py-16">
+      <PageSection className="pb-10 pt-6 md:pb-16 md:pt-10">
         <PageContainer>
           <div className="mx-auto max-w-3xl">
             <Reveal>
               <article
                 className="
-                  break-words text-base leading-8 text-foreground
+                  break-words text-base leading-7 text-foreground
                   [&_h1]:mb-5 [&_h1]:mt-12 [&_h1]:font-serif [&_h1]:text-4xl
                   [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-3xl
                   [&_h3]:mb-3 [&_h3]:mt-9 [&_h3]:font-serif [&_h3]:text-2xl
-                  [&_p]:mb-6
+                  [&_p]:mb-4
                   [&_a]:text-brass [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-ember
                   [&_strong]:font-semibold
                   [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-7
