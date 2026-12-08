@@ -10,6 +10,10 @@ export default function AboutPage() {
   const name = profile?.full_name || 'Radia Mahbub'
   const headline = profile?.headline || 'Full-stack Developer'
 
+  const preventImageAction = (event: React.SyntheticEvent) => {
+    event.preventDefault()
+  }
+
   return (
     <>
       <title>About Me | {name}</title>
@@ -58,11 +62,29 @@ export default function AboutPage() {
               <Reveal>
                 <div className="space-y-8">
                   {profile?.profile_image ? (
-                    <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+                    <div
+                      className="group relative isolate overflow-hidden rounded-2xl border border-border bg-surface"
+                      onContextMenu={preventImageAction}
+                    >
                       <img
                         src={profile.profile_image}
                         alt={name}
-                        className="aspect-[4/5] w-full object-cover"
+                        draggable={false}
+                        onDragStart={preventImageAction}
+                        onContextMenu={preventImageAction}
+                        className="h-auto w-full select-none object-contain"
+                      />
+
+                      {/* Transparent image protection overlay */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25"
+                      />
+
+                      {/* Subtle theme-colored overlay */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-brass/[0.04]"
                       />
                     </div>
                   ) : (

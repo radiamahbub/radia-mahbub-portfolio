@@ -1,4 +1,4 @@
-
+from .storage import PrivateProfileImageStorage
 from PIL import Image, UnidentifiedImageError
 
 from django.core.exceptions import ValidationError
@@ -84,6 +84,19 @@ class SiteProfile(models.Model):
         blank=True,
         null=True,
         validators=[validate_profile_image],
+    )
+
+    profile_image_original = models.ImageField(
+        storage=PrivateProfileImageStorage(),
+        upload_to="profile/originals/",
+        max_length=255,
+        blank=True,
+        null=True,
+        validators=[validate_profile_image],
+        help_text=(
+            "Private original image. "
+            "Only a processed, watermarked derivative is displayed publicly."
+        ),
     )
 
     resume_file = models.FileField(
