@@ -1,7 +1,8 @@
+
 import logging
 
+import requests
 from django.conf import settings
-from django.core.mail import EmailMessage
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -10,6 +11,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .serializers import ContactMessageSerializer
+
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +29,8 @@ class ContactMessageCreateView(APIView):
     @extend_schema(
         summary="Submit a contact message",
         description=(
-            "Allows visitors to send a message through " "the portfolio contact form."
+            "Allows visitors to send a message through "
+            "the portfolio contact form."
         ),
         request=ContactMessageSerializer,
         responses={
@@ -44,11 +47,12 @@ class ContactMessageCreateView(APIView):
             contact_message = serializer.save()
 
             subject = (
-                f"[Portfolio Contact] " f"{contact_message.subject or 'New message'}"
+                f"[Portfolio Contact] "
+                f"{contact_message.subject or 'New message'}"
             )
 
             message = (
-                f"You have received a new message through your portfolio.\n\n"
+                "You have received a new message through your portfolio.\n\n"
                 f"Name: {contact_message.name}\n"
                 f"Email: {contact_message.email}\n"
                 f"Subject: {contact_message.subject or 'No subject'}\n"
@@ -56,24 +60,51 @@ class ContactMessageCreateView(APIView):
                 f"Message:\n{contact_message.message}\n"
             )
 
+            payload = {
+                "sender": {
+                    "name": "Radia Mahbub",
+                    "email": settings.DEFAULT_FROM_EMAIL,
+                },
+                "to": [
+                    {
+                        "email": settings.CONTACT_NOTIFICATION_EMAIL,
+                    }
+                ],
+                "replyTo": {
+                    "email": contact_message.email,
+                    "name": contact_message.name,
+                },
+                "subject": subject,
+                "textContent": message,
+            }
+
+            headers = {
+                "accept": "application/json",
+                "api-key": settings.BREVO_API_KEY,
+                "content-type": "application/json",
+            }
+
             try:
-                EmailMessage(
-                    subject=subject,
-                    body=message,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    to=[settings.CONTACT_NOTIFICATION_EMAIL],
-                    reply_to=[contact_message.email],
-                ).send(fail_silently=False)
-            except Exception:
+                response = requests.post(
+                    "https://api.brevo.com/v3/smtp/email",
+                    headers=headers,
+                    json=payload,
+                    timeout=15,
+                )
+                response.raise_for_status()
+
+            except requests.RequestException:
                 logger.exception(
-                    "Failed to send contact notification email " "for message ID %s.",
+                    "Failed to send contact notification through Brevo "
+                    "for message ID %s.",
                     contact_message.pk,
                 )
 
         return Response(
             {
                 "detail": (
-                    "Thank you for contacting me! " "Your message has been received."
+                    "Thank you for contacting me! "
+                    "Your message has been received."
                 )
             },
             status=status.HTTP_201_CREATED,

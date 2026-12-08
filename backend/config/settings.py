@@ -285,6 +285,8 @@ CONTACT_NOTIFICATION_EMAIL = config(
     default="coderradia@gmail.com",
 )
 
+BREVO_API_KEY = config("BREVO_API_KEY", default="")
+
 # --------------------------------------------------
 # DJANGO REST FRAMEWORK
 # --------------------------------------------------
