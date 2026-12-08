@@ -205,6 +205,9 @@ class SiteProfileAdmin(admin.ModelAdmin):
                 extra_context,
             )
         except Exception:
+            logger.exception(
+                "Unhandled error while saving SiteProfile in Django admin."
+            )
             self._cleanup_new_uploads(request)
             raise
 
