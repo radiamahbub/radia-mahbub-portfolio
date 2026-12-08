@@ -165,19 +165,19 @@ export default function ContactPage() {
         />
 
         <SectionReveal>
-          <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-24 sm:pt-28 lg:px-12 lg:pb-28">
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-4 py-2 text-xs font-medium tracking-wide text-muted">
+          <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14! sm:px-10 sm:pb-24 sm:pt-20! lg:px-12 lg:pb-28">
+            <div className="mb-5! inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-4 py-2 text-xs font-medium tracking-wide text-muted">
               <span className="h-2 w-2 rounded-full bg-brass shadow-[0_0_12px_var(--color-brass)]" />
               OPEN TO CONVERSATIONS & OPPORTUNITIES
             </div>
 
-            <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-              <div>
+            <div className="grid items-start gap-0! lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+              <div className="mt-5">
                 <p className="mb-5 text-xs font-semibold tracking-[0.28em] text-brass">
                   GET IN TOUCH
                 </p>
 
-                <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+                <h1 className="font-serif text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
                   Let's start a
                   <br />
                   <span className="brass-shimmer brass-shimmer-text">
