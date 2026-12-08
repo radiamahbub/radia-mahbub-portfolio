@@ -12,6 +12,11 @@ def validate_profile_image(value):
     if not value:
         return
 
+    # Skip validation for files already stored.
+    # Only validate newly uploaded files.
+    if getattr(value, "_committed", False):
+        return  
+
     max_size = 5 * 1024 * 1024  # 5 MB
 
     file_size = getattr(value, "size", None)
@@ -39,6 +44,11 @@ def validate_resume_pdf(value):
     """Validate resume size and PDF file signature."""
 
     if not value:
+        return
+    
+    # Skip validation for files already stored.
+    # Only validate newly uploaded files.
+    if getattr(value, "_committed", False):
         return
 
     max_size = 10 * 1024 * 1024  # 10 MB
