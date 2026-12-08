@@ -68,6 +68,16 @@ def validate_resume_pdf(value):
     finally:
         value.seek(0)
 
+def validate_resume_extension(value):
+    if not value:
+        return
+
+    # Existing Cloudinary files may not retain their original filename extension.
+    # Validate the extension only when a new file is uploaded.
+    if getattr(value, "_committed", False):
+        return
+
+    FileExtensionValidator(["pdf"])(value)
 
 class SiteProfile(models.Model):
     """
@@ -122,7 +132,7 @@ class SiteProfile(models.Model):
         blank=True,
         null=True,
         validators=[
-            FileExtensionValidator(["pdf"]),
+            validate_resume_extension,
             validate_resume_pdf,
         ],
     )
