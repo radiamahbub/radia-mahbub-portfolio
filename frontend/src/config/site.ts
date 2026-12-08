@@ -5,9 +5,9 @@ export const SITE = {
   title: 'Full-stack Developer',
   description:
     'Personal portfolio of Radia Mahbub — exploring software engineering, technology, and creative ideas.',
-  url: 'https://your-domain.com',
-  email: 'your-email@example.com',
-  location: 'Bangladesh',
+  url: 'https://coderadia.dev',
+  email: 'coderradia@gmail.com',
+  location: 'Dhanmondi, Dhaka, Bangladesh',
   blogName: 'Code Radia',
 }
 
