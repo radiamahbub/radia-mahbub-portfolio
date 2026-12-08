@@ -1,4 +1,3 @@
-
 """
 Django settings for Radia Mahbub Portfolio.
 """
@@ -74,14 +73,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
     # Third-party
     "rest_framework",
     "corsheaders",
     "drf_spectacular",
     "cloudinary_storage",
     "cloudinary",
-
     # Local
     "portfolio",
     "skills",
@@ -189,22 +186,13 @@ AUTH_PASSWORD_VALIDATORS = [
         ),
     },
     {
-        "NAME": (
-            "django.contrib.auth.password_validation."
-            "MinimumLengthValidator"
-        ),
+        "NAME": ("django.contrib.auth.password_validation." "MinimumLengthValidator"),
     },
     {
-        "NAME": (
-            "django.contrib.auth.password_validation."
-            "CommonPasswordValidator"
-        ),
+        "NAME": ("django.contrib.auth.password_validation." "CommonPasswordValidator"),
     },
     {
-        "NAME": (
-            "django.contrib.auth.password_validation."
-            "NumericPasswordValidator"
-        ),
+        "NAME": ("django.contrib.auth.password_validation." "NumericPasswordValidator"),
     },
 ]
 
@@ -252,9 +240,7 @@ STORAGES = {
         ),
     },
     "staticfiles": {
-        "BACKEND": (
-            "whitenoise.storage.CompressedManifestStaticFilesStorage"
-        ),
+        "BACKEND": ("whitenoise.storage.CompressedManifestStaticFilesStorage"),
     },
 }
 
@@ -265,10 +251,13 @@ STORAGES = {
 
 EMAIL_BACKEND = config(
     "EMAIL_BACKEND",
-    default="django.core.mail.backends.console.EmailBackend",
+    default="django.core.mail.backends.smtp.EmailBackend",
 )
 
-EMAIL_HOST = config("EMAIL_HOST", default="")
+EMAIL_HOST = config(
+    "EMAIL_HOST",
+    default="smtp-relay.brevo.com",
+)
 
 EMAIL_PORT = config(
     "EMAIL_PORT",
@@ -288,9 +277,13 @@ EMAIL_USE_TLS = config(
 
 DEFAULT_FROM_EMAIL = config(
     "DEFAULT_FROM_EMAIL",
-    default="noreply@example.com",
+    default="coderradia@gmail.com",
 )
 
+CONTACT_NOTIFICATION_EMAIL = config(
+    "CONTACT_NOTIFICATION_EMAIL",
+    default="coderradia@gmail.com",
+)
 
 # --------------------------------------------------
 # DJANGO REST FRAMEWORK
@@ -298,23 +291,16 @@ DEFAULT_FROM_EMAIL = config(
 
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
-
-    "DEFAULT_PAGINATION_CLASS": (
-        "rest_framework.pagination.PageNumberPagination"
-    ),
-
+    "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.PageNumberPagination"),
     "PAGE_SIZE": 6,
-
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
         "rest_framework.throttling.ScopedRateThrottle",
     ],
-
     "DEFAULT_THROTTLE_RATES": {
         "anon": "1000/day",
         "user": "5000/day",
@@ -329,9 +315,7 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Radia Mahbub — Portfolio API",
-    "DESCRIPTION": (
-        "REST API powering Radia Mahbub's personal developer portfolio."
-    ),
+    "DESCRIPTION": ("REST API powering Radia Mahbub's personal developer portfolio."),
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
