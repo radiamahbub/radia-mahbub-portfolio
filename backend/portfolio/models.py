@@ -9,9 +9,14 @@ from django.db import models
 def validate_profile_image(value):
     """Validate profile image size and actual image format."""
 
+    if not value:
+        return
+
     max_size = 5 * 1024 * 1024  # 5 MB
 
-    if value.size > max_size:
+    file_size = getattr(value, "size", None)
+
+    if file_size is not None and file_size > max_size:
         raise ValidationError("Profile image must not exceed 5 MB.")
 
     try:
@@ -19,9 +24,7 @@ def validate_profile_image(value):
 
         with Image.open(value) as image:
             if image.format not in {"JPEG", "PNG", "WEBP"}:
-                raise ValidationError(
-                    "Profile image must be JPEG, PNG, or WebP."
-                )
+                raise ValidationError("Profile image must be JPEG, PNG, or WebP.")
 
             image.verify()
 
@@ -35,9 +38,14 @@ def validate_profile_image(value):
 def validate_resume_pdf(value):
     """Validate resume size and PDF file signature."""
 
+    if not value:
+        return
+
     max_size = 10 * 1024 * 1024  # 10 MB
 
-    if value.size > max_size:
+    file_size = getattr(value, "size", None)
+
+    if file_size is not None and file_size > max_size:
         raise ValidationError("Resume PDF must not exceed 10 MB.")
 
     try:
