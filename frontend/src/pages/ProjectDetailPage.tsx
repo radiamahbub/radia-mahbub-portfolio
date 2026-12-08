@@ -89,7 +89,7 @@ export default function ProjectDetailPage() {
       <title>{project.title} | Radia Mahbub</title>
       <meta name="description" content={project.summary} />
 
-      <Section className="pt-16 sm:pt-24">
+      <Section className="pt-14! sm:pt-20!">
         <Container>
           <Reveal>
             <Link

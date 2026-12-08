@@ -25,7 +25,7 @@ export default function AboutPage() {
         }
       />
 
-      <Section className="pt-16 sm:pt-24">
+      <Section className="pt-14! sm:pt-20!">
         <Container>
           <Reveal>
             <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-brass">
