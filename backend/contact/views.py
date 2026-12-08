@@ -1,8 +1,7 @@
-
 import logging
 
 from django.conf import settings
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -11,7 +10,6 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .serializers import ContactMessageSerializer
-
 
 logger = logging.getLogger(__name__)
 
@@ -29,8 +27,7 @@ class ContactMessageCreateView(APIView):
     @extend_schema(
         summary="Submit a contact message",
         description=(
-            "Allows visitors to send a message through "
-            "the portfolio contact form."
+            "Allows visitors to send a message through " "the portfolio contact form."
         ),
         request=ContactMessageSerializer,
         responses={
@@ -38,9 +35,7 @@ class ContactMessageCreateView(APIView):
         },
     )
     def post(self, request):
-        serializer = ContactMessageSerializer(
-            data=request.data
-        )
+        serializer = ContactMessageSerializer(data=request.data)
 
         serializer.is_valid(raise_exception=True)
 
@@ -49,8 +44,7 @@ class ContactMessageCreateView(APIView):
             contact_message = serializer.save()
 
             subject = (
-                f"[Portfolio Contact] "
-                f"{contact_message.subject or 'New message'}"
+                f"[Portfolio Contact] " f"{contact_message.subject or 'New message'}"
             )
 
             message = (
@@ -63,28 +57,23 @@ class ContactMessageCreateView(APIView):
             )
 
             try:
-                send_mail(
+                EmailMessage(
                     subject=subject,
-                    message=message,
+                    body=message,
                     from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[
-                        settings.CONTACT_NOTIFICATION_EMAIL
-                    ],
+                    to=[settings.CONTACT_NOTIFICATION_EMAIL],
                     reply_to=[contact_message.email],
-                    fail_silently=False,
-                )
+                ).send(fail_silently=False)
             except Exception:
                 logger.exception(
-                    "Failed to send contact notification email "
-                    "for message ID %s.",
+                    "Failed to send contact notification email " "for message ID %s.",
                     contact_message.pk,
                 )
 
         return Response(
             {
                 "detail": (
-                    "Thank you for contacting me! "
-                    "Your message has been received."
+                    "Thank you for contacting me! " "Your message has been received."
                 )
             },
             status=status.HTTP_201_CREATED,
