@@ -48,7 +48,7 @@ export default function BlogPostPage() {
 
   if (isLoading) {
     return (
-      <PageSection className="py-32">
+      <PageSection className="!py-20 sm:!py-24">
         <PageContainer>
           <div
             className="flex items-center justify-center gap-3 text-sm text-muted"
@@ -65,7 +65,7 @@ export default function BlogPostPage() {
 
   if (isError || !post) {
     return (
-      <PageSection className="py-32">
+      <PageSection className="!py-20 sm:!py-24">
         <PageContainer>
           <div className="mx-auto max-w-lg text-center">
             <p className="mb-4 text-xs uppercase tracking-[0.2em] text-brass">
@@ -82,7 +82,7 @@ export default function BlogPostPage() {
 
             <Link
               to="/blog"
-              className="mt-8 inline-flex items-center gap-2 text-sm text-brass transition-all hover:gap-3 hover:text-ember"
+              className="mt-6 inline-flex items-center gap-2 text-sm text-brass transition-all hover:gap-3 hover:text-ember"
             >
               <ArrowLeft size={16} />
               Back to Code Radia
@@ -104,19 +104,20 @@ export default function BlogPostPage() {
 
   return (
     <>
-      <PageSection className="pb-10 pt-16 sm:pt-20 md:pt-28">
+      {/* Article introduction */}
+      <PageSection className="!pb-6 !pt-12 sm:!pb-8 sm:!pt-16">
         <PageContainer>
           <Reveal>
             <Link
               to="/blog"
-              className="mb-12 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-brass"
+              className="mb-8 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-brass"
             >
               <ArrowLeft size={16} />
               Back to Code Radia
             </Link>
 
             <div className="mx-auto max-w-4xl">
-              <div className="mb-6 flex flex-wrap items-center gap-3 text-xs">
+              <div className="mb-5 flex flex-wrap items-center gap-3 text-xs">
                 {post.category && (
                   <span className="rounded-full border border-brass/40 px-3 py-1.5 text-brass">
                     {post.category}
@@ -135,11 +136,11 @@ export default function BlogPostPage() {
                 {post.title}
               </h1>
 
-              <p className="mt-7 max-w-3xl text-base leading-8 text-muted md:text-lg">
+              <p className="mt-5 max-w-3xl text-base leading-8 text-muted md:text-lg">
                 {post.excerpt}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border py-5 text-xs text-muted">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border py-4 text-xs text-muted">
                 <span>{formattedDate}</span>
 
                 <span className="flex items-center gap-2">
@@ -154,8 +155,9 @@ export default function BlogPostPage() {
         </PageContainer>
       </PageSection>
 
+      {/* Cover image */}
       {post.cover_image && (
-        <PageSection className="pb-4">
+        <PageSection className="!py-3 sm:!py-4">
           <PageContainer>
             <Reveal>
               <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface">
@@ -165,7 +167,7 @@ export default function BlogPostPage() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="max-h-[560px] w-full object-cover"
+                  className="max-h-[520px] w-full object-cover"
                 />
               </div>
             </Reveal>
@@ -173,31 +175,32 @@ export default function BlogPostPage() {
         </PageSection>
       )}
 
-      <PageSection className="pb-10 pt-6 md:pb-16 md:pt-10">
+      {/* Article content */}
+      <PageSection className="!pb-8 !pt-5 sm:!pb-10 sm:!pt-6">
         <PageContainer>
           <div className="mx-auto max-w-3xl">
             <Reveal>
               <article
                 className="
                   break-words text-base leading-7 text-foreground
-                  [&_h1]:mb-5 [&_h1]:mt-12 [&_h1]:font-serif [&_h1]:text-4xl
-                  [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-3xl
-                  [&_h3]:mb-3 [&_h3]:mt-9 [&_h3]:font-serif [&_h3]:text-2xl
+                  [&_h1]:mb-5 [&_h1]:mt-10 [&_h1]:font-serif [&_h1]:text-4xl
+                  [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-3xl
+                  [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-2xl
                   [&_p]:mb-4
                   [&_a]:text-brass [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-ember
                   [&_strong]:font-semibold
                   [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-7
                   [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-7
                   [&_li]:pl-1
-                  [&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-brass [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:text-muted
-                  [&_pre]:my-7 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-5
+                  [&_blockquote]:my-7 [&_blockquote]:border-l-2 [&_blockquote]:border-brass [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:text-muted
+                  [&_pre]:my-6 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-5
                   [&_code]:rounded [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm
                   [&_pre_code]:bg-transparent [&_pre_code]:p-0
-                  [&_hr]:my-10 [&_hr]:border-border
-                  [&_table]:my-8 [&_table]:w-full [&_table]:border-collapse
+                  [&_hr]:my-8 [&_hr]:border-border
+                  [&_table]:my-7 [&_table]:w-full [&_table]:border-collapse
                   [&_th]:border [&_th]:border-border [&_th]:bg-surface [&_th]:p-3 [&_th]:text-left
                   [&_td]:border [&_td]:border-border [&_td]:p-3
-                  [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl
+                  [&_img]:my-7 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl
                 "
               >
                 <ReactMarkdown
@@ -218,8 +221,8 @@ export default function BlogPostPage() {
               </article>
 
               {post.tags.length > 0 && (
-                <div className="mt-14 border-t border-border pt-8">
-                  <p className="mb-4 text-xs uppercase tracking-[0.2em] text-muted">
+                <div className="mt-10 border-t border-border pt-6">
+                  <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">
                     Filed under
                   </p>
 
@@ -240,10 +243,11 @@ export default function BlogPostPage() {
         </PageContainer>
       </PageSection>
 
-      <PageSection className="pb-24 pt-8">
+      {/* Explore more */}
+      <PageSection className="!pb-12 !pt-4 sm:!pb-16 sm:!pt-6">
         <PageContainer>
           <Reveal>
-            <div className="rounded-2xl border border-border bg-surface px-7 py-10 text-center md:px-12 md:py-14">
+            <div className="rounded-2xl border border-border bg-surface px-6 py-8 text-center sm:px-10 sm:py-10">
               <p className="font-serif text-3xl text-foreground">
                 Curious about more?
               </p>
@@ -254,7 +258,7 @@ export default function BlogPostPage() {
 
               <Link
                 to="/blog"
-                className="mt-7 inline-flex items-center gap-2 text-sm text-brass transition-all hover:gap-4 hover:text-ember"
+                className="mt-6 inline-flex items-center gap-2 text-sm text-brass transition-all hover:gap-4 hover:text-ember"
               >
                 Explore all articles
                 <ArrowUpRight size={16} />

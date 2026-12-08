@@ -54,7 +54,8 @@ export default function BlogPage() {
         content="Thoughts on software engineering, science, and technology by Radia Mahbub."
       />
 
-      <PageSection className="pb-12 pt-16 sm:pt-20">
+      {/* Page introduction */}
+      <PageSection className="!pb-2 !pt-22 sm:!pb-3 sm:!pt-22">
         <PageContainer>
           <Reveal>
             <PageIntro
@@ -70,17 +71,18 @@ export default function BlogPage() {
               description="A personal space for exploring software engineering, sharing what I learn, and reflecting on ideas that connect technology with the world around us."
             />
 
-            <p className="mb-2 font-serif text-2xl italic text-brass sm:text-3xl">
+            <p className="mb-1 font-serif text-2xl italic text-brass sm:text-3xl">
               Code Radia
             </p>
           </Reveal>
         </PageContainer>
       </PageSection>
 
-      <PageSection className="py-6">
+      {/* Category filters */}
+      <PageSection className="!py-1">
         <PageContainer>
           <Reveal>
-            <div className="flex flex-wrap items-center gap-3 border-y border-border py-5">
+            <div className="flex flex-wrap items-center gap-3 border-y border-border py-3">
               <button
                 type="button"
                 onClick={() => handleCategoryChange('all')}
@@ -117,7 +119,8 @@ export default function BlogPage() {
         </PageContainer>
       </PageSection>
 
-      <PageSection className="pt-10 sm:pt-14">
+      {/* Articles */}
+      <PageSection className="!pb-8 !pt-3 sm:!pb-10 sm:!pt-4">
         <PageContainer>
           {isLoading ? (
             <div
@@ -163,11 +166,12 @@ export default function BlogPage() {
               )}
             </div>
           ) : (
-            <div className="space-y-16">
+            <div className="space-y-6">
+              {/* Featured article */}
               {featuredPost && (
                 <Reveal>
                   <article className="group grid overflow-hidden rounded-2xl border border-border bg-surface/60 transition-colors duration-300 hover:border-brass/40 md:grid-cols-2">
-                    <div className="relative min-h-64 overflow-hidden bg-background md:min-h-[390px]">
+                    <div className="relative min-h-70 h-full overflow-hidden bg-background md:min-h-97.5">
                       {featuredPost.cover_image ? (
                         <img
                           src={featuredPost.cover_image}
@@ -177,7 +181,7 @@ export default function BlogPage() {
                           }
                           loading="eager"
                           fetchPriority="high"
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : (
                         <div className="flex h-full min-h-64 items-center justify-center">
@@ -237,9 +241,10 @@ export default function BlogPage() {
                 </Reveal>
               )}
 
+              {/* Regular articles */}
               {regularPosts.length > 0 && (
                 <div>
-                  <div className="mb-8 flex items-center justify-between gap-4 border-b border-border pb-5">
+                  <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
                     <div>
                       <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-brass">
                         From the journal
@@ -341,7 +346,7 @@ export default function BlogPage() {
                 totalCount={totalPosts}
                 pageSize={PAGE_SIZE}
                 onPageChange={setCurrentPage}
-                className="border-t border-border pt-8"
+                className="border-t border-border pt-6"
               />
             </div>
           )}
